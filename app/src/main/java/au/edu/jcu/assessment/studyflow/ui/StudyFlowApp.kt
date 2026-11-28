@@ -134,8 +134,13 @@ private fun StudyFlowNavHost(
         composable<HomeRoute> {
             val viewModel = rememberViewModel {
                 HomeViewModel(
-                    container.settingsRepository, container.statisticsRepository, container.recommendationRepository,
-                    container.revisionRepository, container.calendarRepository, container.motivationRepository, container.clock
+                    container.settingsRepository,
+                    container.statisticsRepository,
+                    container.recommendationRepository,
+                    container.revisionRepository,
+                    container.calendarRepository,
+                    container.motivationRepository,
+                    container.clock
                 )
             }
             HomeScreen(
@@ -150,12 +155,23 @@ private fun StudyFlowNavHost(
 
         composable<LearnRoute> {
             val viewModel = rememberViewModel {
-                LearnViewModel(container.settingsRepository, container.recommendationRepository, container.quizRepository)
+                LearnViewModel(
+                    container.settingsRepository,
+                    container.recommendationRepository,
+                    container.quizRepository
+                )
             }
             LearnScreen(
                 viewModel = viewModel,
                 onStartQuiz = { subjectId, difficulty, count, savedOnly ->
-                    navController.navigateSafely(QuizRoute(subjectId, difficulty.apiValue, count, savedOnly))
+                    navController.navigateSafely(
+                        QuizRoute(
+                            subjectId,
+                            difficulty.apiValue,
+                            count,
+                            savedOnly
+                        )
+                    )
                 },
                 onOpenRevision = { navController.navigateSafely(RevisionRoute) },
                 onOpenHistory = { navController.navigateSafely(HistoryRoute) }
@@ -163,7 +179,8 @@ private fun StudyFlowNavHost(
         }
 
         composable<ProgressRoute> {
-            val viewModel = rememberViewModel { StatisticsViewModel(container.statisticsRepository) }
+            val viewModel =
+                rememberViewModel { StatisticsViewModel(container.statisticsRepository) }
             ProgressScreen(
                 viewModel = viewModel,
                 onOpenHistory = { navController.navigateSafely(HistoryRoute) },
@@ -172,14 +189,25 @@ private fun StudyFlowNavHost(
         }
 
         composable<SettingsRoute> {
-            val viewModel = rememberViewModel { SettingsViewModel(container.settingsRepository, container.learningHistoryRepository) }
+            val viewModel = rememberViewModel {
+                SettingsViewModel(
+                    container.settingsRepository,
+                    container.learningHistoryRepository
+                )
+            }
             SettingsScreen(viewModel)
         }
 
         composable<QuizRoute> { entry ->
             val route = entry.toRoute<QuizRoute>()
             val viewModel = rememberViewModel {
-                QuizViewModel(route.toConfig(), container.quizRepository, container.settingsRepository, container.clock, container.monotonicClock)
+                QuizViewModel(
+                    route.toConfig(),
+                    container.quizRepository,
+                    container.settingsRepository,
+                    container.clock,
+                    container.monotonicClock
+                )
             }
             QuizScreen(
                 viewModel = viewModel,
@@ -196,11 +224,19 @@ private fun StudyFlowNavHost(
 
         composable<QuizResultsRoute> { entry ->
             val route = entry.toRoute<QuizResultsRoute>()
-            val viewModel = rememberViewModel { ResultsViewModel(route.sessionId, container.quizRepository) }
+            val viewModel =
+                rememberViewModel { ResultsViewModel(route.sessionId, container.quizRepository) }
             ResultsScreen(
                 viewModel = viewModel,
                 onRetry = { categoryId, difficulty, count ->
-                    navController.navigate(QuizRoute(categoryId, difficulty.apiValue, count, false)) {
+                    navController.navigate(
+                        QuizRoute(
+                            categoryId,
+                            difficulty.apiValue,
+                            count,
+                            false
+                        )
+                    ) {
                         popUpTo<QuizResultsRoute> { inclusive = true }
                         launchSingleTop = true
                     }
@@ -229,7 +265,12 @@ private fun StudyFlowNavHost(
         }
 
         composable<CalendarRoute> {
-            val viewModel = rememberViewModel { CalendarViewModel(container.calendarRepository, container.clock) }
+            val viewModel = rememberViewModel {
+                CalendarViewModel(
+                    container.calendarRepository,
+                    container.clock
+                )
+            }
             CalendarScreen(viewModel = viewModel, onBack = { navController.popBackStack() })
         }
 
@@ -247,4 +288,4 @@ private fun StudyFlowNavHost(
             LofiScreen(viewModel = viewModel, onBack = { navController.popBackStack() })
         }
     }
-
+}
