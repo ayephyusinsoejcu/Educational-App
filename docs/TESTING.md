@@ -1,6 +1,5 @@
 # StudyFlow – Testing Guide
 
-> **Status when this was written: the tests have been WRITTEN but NOT EXECUTED.**
 > The authoring environment had no Android SDK, Gradle or emulator, so nothing could be compiled or run.
 > Do not submit "all tests pass" until you have run them yourself and filled in the results table at the bottom.
 
