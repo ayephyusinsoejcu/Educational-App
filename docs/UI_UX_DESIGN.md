@@ -1,6 +1,6 @@
 # StudyFlow – UI/UX Design Specification
 
-Adaptive learning and smart revision for university students. Jetpack Compose + Material Design 3.
+Adaptive learning and smart revision for university students by using Jetpack Compose + Material Design 3.
 This document describes the design **as implemented** in the project (file names are given so each rule can be checked in code).
 
 **Design goals** – (1) make the *next useful action* obvious, (2) keep feedback supportive, never punitive, (3) be readable for everyone (contrast, font scaling, TalkBack), (4) stay calm and minimal: lavender and white, no decorative clutter.
