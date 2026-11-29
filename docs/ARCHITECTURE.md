@@ -101,12 +101,12 @@ erDiagram
 **Deleting history** (`LearningHistoryDao.deleteAllLearningHistory`, one `@Transaction`): cards → answers → sessions → study sessions. Cached questions, settings and the calendar are *not* personal learning data and remain.
 **Cache cleanup** (`trimCache`): removes questions older than 90 days **unless** an answer or flashcard still refers to them.
 
-## 6. Data flow examples
+# 6. Data flow examples
 
 **Finishing a quiz:** `QuizScreen` → `QuizViewModel.next()` → `QuizRepository.saveCompletedQuiz()` → *transaction*: cache questions, insert session, insert answers, upsert flashcards (via `RevisionScheduler`) → returns session id → UI navigates to `QuizResultsRoute(id)` → `ResultsViewModel` loads it from Room.
 **Home recommendation:** Room answer history → `RecommendationRepositoryImpl` → `DifficultyRecommender.recommend()` → `HomeViewModel` / `LearnViewModel` → screens (with the explanation text).
 **Offline:** `loadQuestions()` → network fails → `QuestionFetchResult.NetworkError` → cached questions + notice "You appear to be offline…" → `QuizScreen` badge "Saved questions from this device".
 
-## 7. Adding a feature (recipe)
+# 7. Adding a feature (recipe)
 
 1. Model + interface in `domain`. 2. Entity/DAO/implementation in `data`; register in `StudyFlowDatabase`/`AppContainer`. 3. ViewModel exposing `StateFlow`. 4. Screen + route. 5. Fake in `src/sharedTest` + tests.
