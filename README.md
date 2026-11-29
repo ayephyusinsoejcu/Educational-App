@@ -1,4 +1,4 @@
-# StudyFlow – Adaptive Learning & Smart Revision
+# StudyFlow – Adaptive Learning & Smart Revision App
 
 CP3406 Assessment 3 (Education App). StudyFlow helps university students practise with quizzes, revise mistakes with spaced-repetition flashcards, and see their progress – while staying in control of their data.
 It grew from the Assessment 1 utility app (focus timer + academic calendar), which are kept as supporting features.
@@ -81,6 +81,28 @@ What happened to the Assessment 1 parts: the focus timer logic is kept (monotoni
 - Music pauses when the app is backgrounded (no background service).
 - Not yet verified on a physical device with TalkBack.
 
-## AI assistance declaration
+## Academic Context
 
-This project was planned and drafted with help from an AI assistant (Claude). Complete your university's **Declaration of AI-Generated Material**, keep a record of what was generated and what you changed, and make sure you can explain every file.
+**Institution:** James Cook University Singapore
+
+**Subject:** CP3406 / CP5307 – Mobile Computing
+
+**Assessment:** Assessment 3 – Educational App
+
+**Application:** Adaptive Learning & Smart Revision App
+
+**Development Language:** Kotlin
+
+**Development Environment:** Android Studio
+
+**UI Framework:** Jetpack Compose with Material Design 3
+
+---
+
+## 📚 License
+
+StudyFlow was developed for educational purposes as part of **CP3406 / CP5307 Assessment 3: Educational App** at James Cook University Singapore.
+
+The project demonstrates the practical application of Android development principles, user interface design, reactive state management, MVVM-inspired architecture, and REST API integration.
+
+Any third-party libraries, frameworks, and external services remain subject to their respective licences and terms of use.
