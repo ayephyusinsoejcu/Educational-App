@@ -1,6 +1,7 @@
 # StudyFlow – Ethical Design Log
 
 Each row records an ethical issue, the technical decision made, where it lives in the code, and how to verify it. 
+
 **ACS mapping:** the last column is deliberately left for you to complete using the issues from your **Assessment 2 presentation** (not provided yet, so none are invented here). Use the exact wording of the ACS Code of Professional Conduct / Code of Ethics when you fill it in; check the official text rather than relying on this file.
 
 | # | Issue | Decision and reason | Code / how to verify | ACS value (complete from Assessment 2) |
