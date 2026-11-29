@@ -1,4 +1,3 @@
-# Version catalog for StudyFlow.
 # Versions were chosen to work with: AGP 9.4.1, Kotlin 2.2.10, compileSdk 36 (see README "Build notes").
 [versions]
 agp = "9.4.1"
