@@ -89,7 +89,7 @@ What happened to the Assessment 1 parts: the focus timer logic is kept (monotoni
 
 **Assessment:** Assessment 3 – Educational App
 
-**Application:** Adaptive Learning & Smart Revision App
+**Application:** StudyFlow - Adaptive Learning & Smart Revision App
 
 **Development Language:** Kotlin
 
