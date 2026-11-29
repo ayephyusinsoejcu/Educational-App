@@ -75,20 +75,6 @@ Written for a university IT student: every decision says **what** it is and **wh
 | `StatisticsCalculator` | Progress numbers | accuracy = correct ÷ answered · null if nothing answered · average of per-quiz scores · 7-day buckets by *local* date |
 | `HtmlEntityDecoder` | Clean API text | `&quot;`, `&#039;`, `&eacute;`… decoded once |
 
-## 5. Database (Room, version 1)
-
-```mermaid
-erDiagram
-    QUIZ_SESSIONS ||--o{ ANSWER_RECORDS : "has (CASCADE)"
-    QUESTIONS ||--o{ ANSWER_RECORDS : "answered in (RESTRICT)"
-    QUESTIONS ||--o| REVISION_CARDS : "has at most one (CASCADE, UNIQUE)"
-    QUIZ_SESSIONS { long id PK; int categoryId; string categoryName; string difficulty; long completedAt; long durationSeconds }
-    QUESTIONS { string id PK; string text; int categoryId; string difficulty; string correctAnswer; string incorrectAnswers_json; long cachedAt }
-    ANSWER_RECORDS { long id PK; long quizSessionId FK; string questionId FK; string selectedAnswer; bool isCorrect }
-    REVISION_CARDS { long id PK; string questionId FK_UNIQUE; int intervalDays; long nextReviewDate; string status; int timesReviewed; long lastReviewedOn }
-    STUDY_SESSIONS { long id PK; long durationSeconds; long completedAt }
-    CALENDAR_EVENTS { long id PK; string title; long startDate; long endDate; string type; string trimesterCode }
-```
 
 | Relationship | Behaviour | Why |
 |---|---|---|
